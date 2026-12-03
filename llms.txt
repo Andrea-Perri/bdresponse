@@ -3,25 +3,25 @@
 [![R-CMD-check](https://github.com/Andrea-Perri/bdresponse/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Andrea-Perri/bdresponse/actions/workflows/R-CMD-check.yaml)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-Bronchodilator responsiveness in spirometry under the two ATS/ERS
-definitions, and how much they disagree in your patients.
+Classifies bronchodilator tests in spirometry under the two ATS/ERS
+definitions and measures how much they disagree in your patients.
 
 | Standard | Positive test |
 |----|----|
-| ATS/ERS 2005 (Pellegrino et al.) | FEV1 or FVC increases by **≥ 12% of the baseline value and ≥ 200 mL** |
-| ERS/ATS 2022 (Stanojevic et al.) | FEV1 or FVC increases by **\> 10% of the individual’s predicted value** |
+| ATS/ERS 2005 (Pellegrino et al.) | FEV1 or FVC increases by ≥ 12% of the baseline value and ≥ 200 mL |
+| ERS/ATS 2022 (Stanojevic et al.) | FEV1 or FVC increases by \> 10% of the individual’s predicted value |
 
-The 2022 standard moved the denominator from the baseline to the
-predicted value, which removes the dependence of the response on the
-starting lung function. Patients with low baseline values can lose a
-positive test and patients with near-normal values can gain one, so the
-switch changes which patients are called responders. The package applies
-both definitions to a cohort and measures the reclassification.
+In 2022 the denominator moved from the baseline to the predicted value,
+so the response no longer depends on the starting lung function. A
+patient with low baseline values can lose a positive test and one with
+near-normal values can gain it: the responders are not the same people.
+The package applies both definitions to a cohort and counts who changes
+class.
 
-It grew out of the analysis for Perri A, Pandolfo A, Malizia V, Shatarat
-O, Lazzara V, Viegi G, La Grutta S. *Comparison of bronchodilator test
-thresholds: ATS/ERS 2005 vs. ERS/ATS 2022*. Pediatric Respiratory
-Journal, 2025.
+I wrote it starting from the analysis for Perri A, Pandolfo A, Malizia
+V, Shatarat O, Lazzara V, Viegi G, La Grutta S. *Comparison of
+bronchodilator test thresholds: ATS/ERS 2005 vs. ERS/ATS 2022*.
+Pediatric Respiratory Journal, 2025.
 
 ## Install
 
@@ -71,17 +71,17 @@ bdr_agreement(res$bdr_2005, res$bdr_2022)
 `bdr_sim` is simulated (500 children, ages 6–17). Its predicted values
 come from a rough height formula, not from reference equations.
 
-### Choices you have to make
+### Choices left to you
 
-- **Predicted values.** The 2022 criterion needs them. Use the same
-  reference equations as your laboratory, usually GLI-2012 (for example
-  with the `rspiro` package), and pass them in litres.
-- **The 200 mL condition in children.** The 2005 statement was written
-  for adults, and many paediatric studies apply only the 12% condition.
-  `min_change_l = 0` drops the volume condition, as the PRJ 2025
-  analysis did; the default (0.2 L) follows the 2005 text.
-- **Decreases after bronchodilator** are flagged in `decrease` and kept.
-  Whether to exclude them as invalid tests is your decision.
+- The 2022 criterion needs predicted values. Use the reference equations
+  of your laboratory, usually GLI-2012 (the `rspiro` package computes
+  them), in litres.
+- The 2005 statement was written for adults, and many paediatric studies
+  use only the 12% condition. `min_change_l = 0` drops the 200 mL
+  condition, as in the PRJ 2025 analysis; the default (0.2 L) follows
+  the 2005 text.
+- Tests where FEV1 or FVC goes down after the bronchodilator are flagged
+  in `decrease` and kept. You decide whether to exclude them as invalid.
 
 ## Functions
 
@@ -92,9 +92,9 @@ come from a rough height formula, not from reference equations.
 | [`bdr_classify()`](https://andrea-perri.github.io/bdresponse/reference/bdr_classify.md) | both classifications for a data frame, FEV1 and optionally FVC, with a four-level concordance category |
 | [`bdr_agreement()`](https://andrea-perri.github.io/bdresponse/reference/bdr_agreement.md) | reclassification table, Cohen’s kappa with 95% CI, McNemar exact test |
 
-The tests cover the worked example of the 2022 standard and the
-boundaries of each criterion (exactly 12%, 200 mL and 10%). They also
-check that kappa and its confidence interval match `psych::cohen.kappa`.
+The tests use the worked example of the 2022 standard and the exact
+boundaries of each criterion (12%, 200 mL, 10%), and check kappa and its
+confidence interval against `psych::cohen.kappa`.
 
 ## References
 

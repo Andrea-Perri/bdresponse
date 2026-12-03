@@ -49,7 +49,7 @@
 <div class="page-header"><h1 id="bdresponse">bdresponse<a class="anchor" aria-label="anchor" href="#bdresponse"></a>
 </h1></div>
 <p><a href="https://github.com/Andrea-Perri/bdresponse/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/Andrea-Perri/bdresponse/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <img src="https://img.shields.io/badge/license-MIT-green" alt="license"></p>
-<p>Bronchodilator responsiveness in spirometry under the two ATS/ERS definitions, and how much they disagree in your patients.</p>
+<p>Classifies bronchodilator tests in spirometry under the two ATS/ERS definitions and measures how much they disagree in your patients.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -62,18 +62,16 @@
 <tbody>
 <tr>
 <td>ATS/ERS 2005 (Pellegrino et al.)</td>
-<td>FEV1 or FVC increases by <strong>≥ 12% of the baseline value and ≥ 200 mL</strong>
-</td>
+<td>FEV1 or FVC increases by ≥ 12% of the baseline value and ≥ 200 mL</td>
 </tr>
 <tr>
 <td>ERS/ATS 2022 (Stanojevic et al.)</td>
-<td>FEV1 or FVC increases by <strong>&gt; 10% of the individual’s predicted value</strong>
-</td>
+<td>FEV1 or FVC increases by &gt; 10% of the individual’s predicted value</td>
 </tr>
 </tbody>
 </table>
-<p>The 2022 standard moved the denominator from the baseline to the predicted value, which removes the dependence of the response on the starting lung function. Patients with low baseline values can lose a positive test and patients with near-normal values can gain one, so the switch changes which patients are called responders. The package applies both definitions to a cohort and measures the reclassification.</p>
-<p>It grew out of the analysis for Perri A, Pandolfo A, Malizia V, Shatarat O, Lazzara V, Viegi G, La Grutta S. <em>Comparison of bronchodilator test thresholds: ATS/ERS 2005 vs. ERS/ATS 2022</em>. Pediatric Respiratory Journal, 2025.</p>
+<p>In 2022 the denominator moved from the baseline to the predicted value, so the response no longer depends on the starting lung function. A patient with low baseline values can lose a positive test and one with near-normal values can gain it: the responders are not the same people. The package applies both definitions to a cohort and counts who changes class.</p>
+<p>I wrote it starting from the analysis for Perri A, Pandolfo A, Malizia V, Shatarat O, Lazzara V, Viegi G, La Grutta S. <em>Comparison of bronchodilator test thresholds: ATS/ERS 2005 vs. ERS/ATS 2022</em>. Pediatric Respiratory Journal, 2025.</p>
 <div class="section level2">
 <h2 id="install">Install<a class="anchor" aria-label="anchor" href="#install"></a>
 </h2>
@@ -117,15 +115,12 @@
 <span><span class="co">#&gt; Positive only under 2005: 14; only under 2022: 39; McNemar exact p = 0.000802</span></span></code></pre></div>
 <p><code>bdr_sim</code> is simulated (500 children, ages 6–17). Its predicted values come from a rough height formula, not from reference equations.</p>
 <div class="section level3">
-<h3 id="choices-you-have-to-make">Choices you have to make<a class="anchor" aria-label="anchor" href="#choices-you-have-to-make"></a>
+<h3 id="choices-left-to-you">Choices left to you<a class="anchor" aria-label="anchor" href="#choices-left-to-you"></a>
 </h3>
 <ul>
-<li>
-<strong>Predicted values.</strong> The 2022 criterion needs them. Use the same reference equations as your laboratory, usually GLI-2012 (for example with the <code>rspiro</code> package), and pass them in litres.</li>
-<li>
-<strong>The 200 mL condition in children.</strong> The 2005 statement was written for adults, and many paediatric studies apply only the 12% condition. <code>min_change_l = 0</code> drops the volume condition, as the PRJ 2025 analysis did; the default (0.2 L) follows the 2005 text.</li>
-<li>
-<strong>Decreases after bronchodilator</strong> are flagged in <code>decrease</code> and kept. Whether to exclude them as invalid tests is your decision.</li>
+<li>The 2022 criterion needs predicted values. Use the reference equations of your laboratory, usually GLI-2012 (the <code>rspiro</code> package computes them), in litres.</li>
+<li>The 2005 statement was written for adults, and many paediatric studies use only the 12% condition. <code>min_change_l = 0</code> drops the 200 mL condition, as in the PRJ 2025 analysis; the default (0.2 L) follows the 2005 text.</li>
+<li>Tests where FEV1 or FVC goes down after the bronchodilator are flagged in <code>decrease</code> and kept. You decide whether to exclude them as invalid.</li>
 </ul>
 </div>
 </div>
@@ -161,7 +156,7 @@
 </tr>
 </tbody>
 </table>
-<p>The tests cover the worked example of the 2022 standard and the boundaries of each criterion (exactly 12%, 200 mL and 10%). They also check that kappa and its confidence interval match <code>psych::cohen.kappa</code>.</p>
+<p>The tests use the worked example of the 2022 standard and the exact boundaries of each criterion (12%, 200 mL, 10%), and check kappa and its confidence interval against <code>psych::cohen.kappa</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
