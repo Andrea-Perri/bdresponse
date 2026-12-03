@@ -1,0 +1,10 @@
+url: https://andrea-perri.github.io/bdresponse/
+template:
+  bootstrap: 5
+reference:
+  - title: Classify
+    contents: [bdr_change, bdr_positive, bdr_classify]
+  - title: Agreement
+    contents: [bdr_agreement]
+  - title: Data
+    contents: [bdr_sim]

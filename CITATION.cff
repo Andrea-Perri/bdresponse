@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "bdresponse: Bronchodilator Responsiveness Under the 2005 and 2022 ATS/ERS Criteria"
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: Perri
+    given-names: Andrea
+    affiliation: "University of Palermo"
+keywords:
+  - spirometry
+  - bronchodilator response
+  - asthma
+  - paediatrics
+  - R
+references:
+  - type: article
+    title: "Comparison of bronchodilator test thresholds: ATS/ERS 2005 vs. ERS/ATS 2022"
+    authors:
+      - family-names: Perri
+        given-names: Andrea
+      - family-names: Pandolfo
+        given-names: A.
+      - family-names: Malizia
+        given-names: V.
+      - family-names: Shatarat
+        given-names: O.
+      - family-names: Lazzara
+        given-names: V.
+      - family-names: Viegi
+        given-names: G.
+      - family-names: La Grutta
+        given-names: S.
+    journal: "Pediatric Respiratory Journal"
+    year: 2025
